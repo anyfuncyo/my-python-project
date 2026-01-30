@@ -8,22 +8,6 @@ services:
     ports:
       - "5001:5000"
 
-    environment:
-      - DB_USERNAME=postgres
-      - DB_PASSWORD=mysecretpassword
-    depends_on:
-      - db
-
-  # Our PostgreSQL Database
-  db:
-    image: postgres:15
-    environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=mysecretpassword
-      - POSTGRES_DB=hello_db
-    # Without this, your database data would disappear every time you stop the container. This "volume" saves the data on your physical hard drive
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-volumes:
-  postgres_data:
+    env_file:
+      - .env
+    
