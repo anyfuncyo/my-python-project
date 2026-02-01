@@ -9,8 +9,8 @@ def get_db_connection():
     for _ in range(10):
         try:
             return psycopg2.connect(
-                host='db',
-                database='hello_db',
+                host=os.environ['DB_HOST'],
+                database=os.environ['DB_NAME'],
                 user=os.environ['DB_USERNAME'],
                 password=os.environ['DB_PASSWORD'],
                 port=5432
@@ -18,7 +18,7 @@ def get_db_connection():
         except psycopg2.OperationalError:
             print("Database not ready, retrying...")
             time.sleep(2)
-    raise Exception("Could not connect to database")
+    raise Exception("Could not connect to database after retries")
 
 def init_db():
     conn = get_db_connection()
